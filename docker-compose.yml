@@ -1,0 +1,19 @@
+version: "3.8"
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.frontend
+    image: k8s-frontend:latest
+  backend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.backend
+    image: k8s-backend:latest
+  mysql:
+    image: mysql:8.1
+    environment:
+      MYSQL_ROOT_PASSWORD: example
+      MYSQL_DATABASE: namesdb
+    volumes:
+      - ./app/backend/seed.sql:/docker-entrypoint-initdb.d/init.sql:ro
